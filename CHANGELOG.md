@@ -4,6 +4,12 @@ Changes to the helpers in `src/eodh_workflow/` and to the template around them. 
 To upgrade a workflow, replace `src/eodh_workflow/` and `tests/helpers/` with the ones from the new tag, then make
 the changes listed here.
 
+## Unreleased
+
+- The helper tests in `tests/helpers/` have their own fixture item and `conftest.py`. Before, they used
+  `tests/fixtures/input_item.json`, so they failed when a workflow replaced that item with one from another
+  collection. To upgrade, replace `tests/helpers/` with the new one.
+
 ## 0.1.0
 
 First release. The helpers come from `eodh-raster-workflows` 2.0.2.
