@@ -15,7 +15,7 @@ A template for one workflow. It has a working example, NDVI from one STAC item, 
 | `cwl/workflow.cwl` | The workflow definition the Hub runs | You |
 | `tests/fixtures/input_item.json` | One real STAC item from the input collection | You |
 | `tests/test_*.py` | Tests for your workflow | You |
-| `tests/helpers/` | Tests for the helpers | Nobody |
+| `tests/helpers/` | Tests for the helpers, with their own fixture item in `tests/helpers/fixtures/` | Nobody |
 | `Dockerfile`, `Makefile`, `scripts/`, `.github/` | Build, checks and release | Only when a step below says so |
 
 **Do not edit `src/eodh_workflow/` or `src/main.py`.** A test compares `src/eodh_workflow/` with its recorded checksum, so CI fails on any edit. If the helpers cannot do something you need, use the escape hatches in step 3. If those are not enough, stop and tell the human what is missing.
@@ -166,7 +166,7 @@ Do not use `pip`. The image installs exactly what is in `uv.lock`. If a package 
 
 ### Step 5: Replace the fixture
 
-1. Download the real item that the human gave you in [section 2](#2-before-you-start). Save it as `tests/fixtures/input_item.json`. Keep the asset hrefs as they are.
+1. Download the real item that the human gave you in [section 2](#2-before-you-start). Save it as `tests/fixtures/input_item.json`. Keep the asset hrefs as they are. The helper tests use their own item in `tests/helpers/fixtures/`, so they do not depend on this one.
 2. Run `make fixture`. It writes `build/staged`, a stage-in directory with small synthetic rasters that match the item's band layout.
 3. If the synthetic values do not suit the workflow, pass `values={"red": 500, ...}` to `stage_item` in `tests/conftest.py`.
 
